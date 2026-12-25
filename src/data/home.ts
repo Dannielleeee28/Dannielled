@@ -3,7 +3,7 @@ import type { Project, TechGroup, Service } from "../types";
 
 export const projects: Project[] = [
   {
-    url: "https://justintime-events.netlify.app/",
+    url: "https://just-in-time.officialdannielle.workers.dev/",
     image: "images/Dannielled-Projects-Just-In-Time.webp",
     title: "Just In Time",
     category: "Event Management",
