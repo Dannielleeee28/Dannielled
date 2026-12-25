@@ -19,9 +19,10 @@ export const SITE = {
   name: "Dannielled",
   tagline: "Pixels with purpose",
   author: "Dannielle Marvic H. Banaban",
-  url: "", // TODO: your live address, e.g. "https://example.com" (turns on canonical + share image)
+  url: "https://dannielled.officialdannielle.workers.dev/", 
   description: "Dannielled — Freelance portfolio by Dannielle Marvic H. Banaban. Pixels with Purpose.",
   shareImage: "/images/Dannielled-Home-Hero.webp",
   email: "officialdannielle@gmail.com",
   footerText: "Freelance web developer crafting clean, fast, and purposeful digital experiences built with modern code.",
+  logo: "/Dannielled-Logo-No-Bg.png",
 };

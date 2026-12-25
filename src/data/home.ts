@@ -24,7 +24,7 @@ export const projects: Project[] = [
     description: "A welcoming restaurant website highlighting its dining experience, menu, and atmosphere.",
   },
   {
-    url: "#",
+    url: "/",
     image: "images/Dannielled-Projects-Dannielled.webp",
     title: "Dannielled",
     category: "Portfolio",
@@ -90,7 +90,7 @@ export const services: Service[] = [
 
 
 export const hero = {
-  eyebrow: "Dannielle Banaban, freelance web developer",
+  eyebrow: "Dannielle Marvic Hernandez Banaban, freelance web developer",
   title: "I build websites that are fast and easy to use.",
   text: "I help small businesses and creators get online with sites built in Astro, WordPress and YOOtheme.",
   primary: { label: "See my work", href: "#projects" },

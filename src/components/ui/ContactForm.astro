@@ -1,12 +1,14 @@
 ---
-/** CONTACT FORM: sends through Formspree. All wording comes in as props.
- *  USAGE: <ContactForm {...contactForm} />
- *  The `data-fs-*` attributes are how Formspree finds fields and messages. */
 interface Field { label: string; placeholder: string; }
 interface Props { formId: string; name: Field; email: Field; message: Field; serviceLabel: string; services: string[]; button: string; }
 const { formId, name, email, message, serviceLabel, services, button } = Astro.props;
 const field = "w-full rounded-md border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent";
 const label = "block text-sm font-medium text-muted";
+
+const inputs = [
+  { id: "name", type: "text", ...name },
+  { id: "email", type: "email", ...email },
+] as const;
 ---
 
 <div class="max-w-2xl space-y-5">
@@ -15,7 +17,7 @@ const label = "block text-sm font-medium text-muted";
 
   <form id="contact-form" data-form-id={formId} class="space-y-5">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      {[{ id: "name", type: "text", ...name }, { id: "email", type: "email", ...email }].map((input) => (
+      {inputs.map((input) => (
         <div class="space-y-2">
           <label for={input.id} class={label}>{input.label}</label>
           <input type={input.type} id={input.id} name={input.id} data-fs-field required placeholder={input.placeholder} class={field} />
@@ -35,7 +37,7 @@ const label = "block text-sm font-medium text-muted";
       <span data-fs-error="message" aria-live="polite" class="text-xs text-rose-400"></span>
     </div>
     <div class="pt-2">
-      <button type="submit" data-fs-submit-btn class="cursor-pointer rounded-md bg-ink px-5 py-3 font-medium text-page hover:bg-accent disabled:opacity-60">
+      <button type="submit" data-fs-submit-btn class="cursor-pointer rounded-md bg-ink px-5 py-3 font-medium text-page transition-colors duration-200 hover:bg-accent disabled:opacity-60">
         {button}
       </button>
     </div>

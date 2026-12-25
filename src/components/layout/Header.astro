@@ -3,10 +3,12 @@ import { navLinks, SITE } from "../../data/site";
 import SocialLinks from "../ui/SocialLinks.astro";
 ---
 <header class="sticky top-0 z-40 border-b border-line bg-page">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-    <a href="#home" class="font-mono font-medium">{SITE.name.toLowerCase()}<span class="text-accent">_</span></a>
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-0">
+    <a href="#home" class="font-mono font-medium">
+      <img class="w-50" src={SITE.logo} alt={SITE.name}/>
+    </a>
     <nav aria-label="Main" class="hidden md:flex gap-8 text-sm">
-      {navLinks.slice(1).map((link) => <a href={link.href} class="text-muted hover:text-ink">{link.label}</a>)}
+      {navLinks.slice(1).map((link) => <a href={link.href} class="text-muted transition-colors duration-200 hover:text-ink">{link.label}</a>)}
     </nav>
     <button type="button" data-menu-button aria-expanded="false" aria-controls="site-menu" class="md:hidden font-mono text-sm">Menu</button>
   </div>
