@@ -1,0 +1,16 @@
+---
+/** HERO: who you are and two links. Content: src/data/home.ts */
+import { hero } from "../../data/home";
+---
+<section id="home" class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-[1.4fr_1fr] md:py-28">
+  <div>
+    <p class="mb-4 font-mono text-sm text-muted">{hero.eyebrow}</p>
+    <h1 class="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">{hero.title}</h1>
+    <p class="mt-6 max-w-lg text-lg text-muted">{hero.text}</p>
+    <div class="mt-8 flex flex-wrap items-center gap-6">
+      <a href={hero.primary.href} class="rounded-md bg-ink px-5 py-3 font-medium text-page hover:bg-accent">{hero.primary.label}</a>
+      <a href={hero.secondary.href} class="underline decoration-line underline-offset-8 hover:decoration-accent">{hero.secondary.label}</a>
+    </div>
+  </div>
+  <img src={hero.image} alt={hero.alt} fetchpriority="high" class="mx-auto max-h-[70vh] w-auto" />
+</section>

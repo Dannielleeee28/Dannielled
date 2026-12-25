@@ -1,0 +1,14 @@
+---
+/** CONTACT: short invitation, email, socials and the form. */
+import { contact, contactForm } from "../../data/home";
+import { SITE } from "../../data/site";
+import Section from "../ui/Section.astro";
+import SocialLinks from "../ui/SocialLinks.astro";
+import ContactForm from "../ui/ContactForm.astro";
+---
+<Section id="contact" title="Contact">
+  <p class="max-w-xl text-2xl font-semibold tracking-tight">{contact.intro}</p>
+  <a href={`mailto:${SITE.email}`} class="mt-4 inline-block break-all text-accent hover:underline">{SITE.email}</a>
+  <div class="mt-4 mb-10"><SocialLinks /></div>
+  <ContactForm {...contactForm} />
+</Section>

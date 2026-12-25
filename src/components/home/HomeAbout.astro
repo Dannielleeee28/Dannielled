@@ -1,0 +1,21 @@
+---
+/** ABOUT: photo, short story and tool list. */
+import { about, techStack } from "../../data/home";
+import Section from "../ui/Section.astro";
+---
+<Section id="about" title="About">
+  <div class="grid gap-8 lg:grid-cols-[240px_1fr]">
+    <img src={about.image} alt={about.alt} loading="lazy" class="aspect-4/5 w-full max-w-60 rounded-lg object-cover" />
+    <div class="max-w-xl space-y-4 text-lg">
+      {about.paragraphs.map((text) => <p>{text}</p>)}
+    </div>
+  </div>
+  <dl class="mt-12">
+    {techStack.map((group) => (
+      <div class="grid gap-1 border-t border-line py-4 sm:grid-cols-[200px_1fr]">
+        <dt class="font-mono text-sm text-muted">{group.category}</dt>
+        <dd>{group.items.join(", ")}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>

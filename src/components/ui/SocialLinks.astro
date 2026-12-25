@@ -1,0 +1,7 @@
+---
+/** SOCIAL LINKS: plain text links. Edit them in src/data/site.ts */
+import { socials } from "../../data/site";
+---
+<ul class="flex flex-wrap gap-5 font-mono text-sm">
+  {socials.map((social) => <li><a href={social.href} target="_blank" rel="noopener" class="text-muted hover:text-accent">{social.name}</a></li>)}
+</ul>

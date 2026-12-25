@@ -1,0 +1,29 @@
+---
+/** HEADER: name, desktop menu and the sliding mobile panel. */
+import { navLinks, SITE } from "../../data/site";
+import SocialLinks from "../ui/SocialLinks.astro";
+---
+<header class="sticky top-0 z-40 border-b border-line bg-page">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <a href="#home" class="font-mono font-medium">{SITE.name.toLowerCase()}<span class="text-accent">_</span></a>
+    <nav aria-label="Main" class="hidden md:flex gap-8 text-sm">
+      {navLinks.slice(1).map((link) => <a href={link.href} class="text-muted hover:text-ink">{link.label}</a>)}
+    </nav>
+    <button type="button" data-menu-button aria-expanded="false" aria-controls="site-menu" class="md:hidden font-mono text-sm">Menu</button>
+  </div>
+</header>
+
+<div data-overlay class="invisible fixed inset-0 z-50 bg-black/60 opacity-0 transition-all duration-300 [&.is-open]:visible [&.is-open]:opacity-100 md:hidden"></div>
+<div id="site-menu" data-menu role="dialog" aria-modal="true" aria-label="Menu" class="group invisible fixed inset-y-0 right-0 z-50 flex w-4/5 max-w-xs translate-x-full flex-col border-l border-line bg-surface p-6 transition-all duration-300 ease-out [&.is-open]:visible [&.is-open]:translate-x-0 md:hidden">
+  <button type="button" data-menu-close class="self-end font-mono text-sm">Close</button>
+  <nav aria-label="Mobile" class="mt-8">
+    {navLinks.map((link, i) => (
+      <a href={link.href} style={`transition-delay:${100 + i * 50}ms`} class="block translate-x-6 border-b border-line py-4 text-2xl font-semibold opacity-0 transition-all duration-300 group-[.is-open]:translate-x-0 group-[.is-open]:opacity-100">{link.label}</a>
+    ))}
+  </nav>
+  <div class="mt-auto space-y-4">
+    <a href={`mailto:${SITE.email}`} class="block break-all text-sm">{SITE.email}</a>
+    <SocialLinks />
+  </div>
+</div>
+<script>import "../../scripts/menu";</script>

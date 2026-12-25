@@ -1,0 +1,49 @@
+---
+/** CONTACT FORM: sends through Formspree. All wording comes in as props.
+ *  USAGE: <ContactForm {...contactForm} />
+ *  The `data-fs-*` attributes are how Formspree finds fields and messages. */
+interface Field { label: string; placeholder: string; }
+interface Props { formId: string; name: Field; email: Field; message: Field; serviceLabel: string; services: string[]; button: string; }
+const { formId, name, email, message, serviceLabel, services, button } = Astro.props;
+const field = "w-full rounded-md border border-line bg-surface px-4 py-3 text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent";
+const label = "block text-sm font-medium text-muted";
+---
+
+<div class="max-w-2xl space-y-5">
+  <div data-fs-success role="status" class="text-sm text-accent font-medium"></div>
+  <div data-fs-error role="alert" class="text-sm text-rose-400 font-medium"></div>
+
+  <form id="contact-form" data-form-id={formId} class="space-y-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      {[{ id: "name", type: "text", ...name }, { id: "email", type: "email", ...email }].map((input) => (
+        <div class="space-y-2">
+          <label for={input.id} class={label}>{input.label}</label>
+          <input type={input.type} id={input.id} name={input.id} data-fs-field required placeholder={input.placeholder} class={field} />
+          <span data-fs-error={input.id} aria-live="polite" class="text-xs text-rose-400"></span>
+        </div>
+      ))}
+    </div>
+    <div class="space-y-2">
+      <label for="service" class={label}>{serviceLabel}</label>
+      <select id="service" name="service" data-fs-field class={field}>
+        {services.map((option) => <option value={option}>{option}</option>)}
+      </select>
+    </div>
+    <div class="space-y-2">
+      <label for="message" class={label}>{message.label}</label>
+      <textarea id="message" name="message" rows="5" data-fs-field required placeholder={message.placeholder} class:list={[field, "resize-none"]}></textarea>
+      <span data-fs-error="message" aria-live="polite" class="text-xs text-rose-400"></span>
+    </div>
+    <div class="pt-2">
+      <button type="submit" data-fs-submit-btn class="cursor-pointer rounded-md bg-ink px-5 py-3 font-medium text-page hover:bg-accent disabled:opacity-60">
+        {button}
+      </button>
+    </div>
+  </form>
+</div>
+
+<script is:inline>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree("initForm", { formElement: "#contact-form", formId: document.querySelector("#contact-form").dataset.formId });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer is:inline></script>

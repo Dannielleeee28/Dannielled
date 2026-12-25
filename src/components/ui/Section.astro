@@ -1,0 +1,10 @@
+---
+/** SECTION: thin rule on top, heading on the left, content on the right.
+ *  USAGE: <Section id="about" title="About">...</Section> */
+interface Props { id: string; title: string; }
+const { id, title } = Astro.props;
+---
+<section id={id} data-animate="fade-up" class="mx-auto grid max-w-6xl scroll-mt-20 gap-8 border-t border-line px-6 py-16 md:grid-cols-[180px_1fr] md:py-24">
+  <h2 class="font-mono text-sm text-accent">{title}</h2>
+  <div class="min-w-0"><slot /></div>
+</section>

@@ -1,0 +1,7 @@
+/* One gentle animation per section. Off without JavaScript or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-animate] { opacity: 0; transition: opacity 0.8s ease, transform 0.8s ease; }
+  .js [data-animate="fade-up"] { transform: translateY(40px); }
+  .js [data-animate="zoom"] { transform: scale(0.97); }
+  .js [data-animate].is-visible { opacity: 1; transform: none; }
+}

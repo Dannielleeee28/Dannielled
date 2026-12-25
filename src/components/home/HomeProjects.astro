@@ -1,0 +1,23 @@
+---
+/** PROJECTS: two-column cards. A project with url "#" is shown without a link. */
+import { projects } from "../../data/home";
+import Section from "../ui/Section.astro";
+---
+<Section id="projects" title="Work">
+  <div class="grid gap-6 sm:grid-cols-2">
+    {projects.map((project) => {
+      const Card = project.url === "#" ? "div" : "a";
+      return (
+        <Card href={Card === "a" ? project.url : undefined} target={Card === "a" ? "_blank" : undefined} rel="noopener"
+          class="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-muted">
+          <img src={project.image} alt={`${project.title} website preview`} loading="lazy" class="aspect-16/10 w-full border-b border-line object-cover object-top" />
+          <div class="p-5">
+            <h3 class="text-lg font-semibold group-hover:text-accent">{project.title}</h3>
+            <p class="mt-2 text-sm text-muted">{project.description}</p>
+            <p class="mt-4 font-mono text-xs text-muted">{project.category}</p>
+          </div>
+        </Card>
+      );
+    })}
+  </div>
+</Section>
